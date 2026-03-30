@@ -25,7 +25,6 @@ function loadLeaveHistory() {
         tbody.innerHTML = ''; 
 
         data.forEach(leave => {
-            // ପୁରୁଣା ଛୁଟି ରେକର୍ଡ ରେ ସମୟ ଦେଖାଇବା ପାଇଁ
             let startTimeStr = leave.startTime ? `<br><small style="color:gray;">${leave.startTime}</small>` : '';
             let endTimeStr = leave.endTime ? `<br><small style="color:gray;">${leave.endTime}</small>` : '';
 
@@ -59,7 +58,6 @@ function loadLeaveBalance() {
 function applyLeave(event) {
     event.preventDefault(); 
 
-    // ଏଠାରେ ଆମେ ନୂଆ Time ଫିଲ୍ଡ୍ ଦେଉଛୁ ଏବଂ ପୁରୁଣା duration କୁ ହଟାଇ ଦେଇଛୁ
     const requestData = {
         user: { id: userId },
         leaveType: document.getElementById('leaveType').value,
