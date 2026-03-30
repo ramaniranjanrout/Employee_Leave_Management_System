@@ -3,7 +3,7 @@ const authHeader = localStorage.getItem('auth');
 const userName = localStorage.getItem('userName');
 const userRole = localStorage.getItem('userRole');
 
-// Security Check
+
 if (!authHeader || userRole !== 'MANAGER') {
     window.location.href = '/login.html';
 }
@@ -17,14 +17,13 @@ window.onload = function() {
 
 function initializeCalendar() {
     const calendarEl = document.getElementById('calendar');
-    calendarEl.innerHTML = ''; // Prevent multiple calendars from overlapping when updating status
+    calendarEl.innerHTML = ''; 
     
     const calendar = new FullCalendar.Calendar(calendarEl, {
         initialView: 'dayGridMonth',
         headerToolbar: {
             left: 'prev,next today',
             center: 'title',
-            // Added timeGridDay to view exact hours easily
             right: 'dayGridMonth,timeGridWeek,timeGridDay,listMonth' 
         },
         height: 'auto',
@@ -35,7 +34,7 @@ function initializeCalendar() {
                 events: fetchEventsForCalendar
             },
             {
-                // Public Holidays List
+                
                 events: [
                     { title: 'Republic Day', start: '2026-01-26', color: '#6c757d' },
                     { title: 'Maha Shivaratri', start: '2026-02-14', color: '#6c757d' },
@@ -75,8 +74,6 @@ function fetchEventsForCalendar(fetchInfo, successCallback, failureCallback) {
             let eventEnd = addDays(leave.endDate, 1);
             let allDayFlag = true;
 
-            // [NEW MAGIC] Time Based Calendar Logic
-            // If employee provided both start and end times, map them to FullCalendar's DateTime format
             if (leave.startTime && leave.endTime) {
                 eventStart = `${leave.startDate}T${leave.startTime}:00`;
                 eventEnd = `${leave.endDate}T${leave.endTime}:00`;
@@ -129,7 +126,6 @@ function loadAllLeaveRequests() {
                 `;
             }
 
-            // [NEW] Format the Time display for the Manager's Action Table
             let timeDisplay = (leave.startTime && leave.endTime) ? `${leave.startTime} to ${leave.endTime}` : 'Full Day';
 
             const row = `<tr>
