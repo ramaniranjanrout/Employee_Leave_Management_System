@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manager Dashboard - Leave Management</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+
+    <style>
+      #calendar {
+        max-width: 100%;
+        margin: 0 auto;
+        background: white;
+        padding: 15px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .fc .fc-button {
+        width: auto !important;
+        display: inline-block !important;
+        padding: 6px 12px !important;
+        margin: 0 !important;
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+        box-shadow: none !important;
+      }
+      .fc .fc-button-group {
+        display: inline-flex !important;
+        border-radius: 5px !important;
+        overflow: hidden !important;
+      }
+      .fc .fc-button-group > .fc-button {
+        border-radius: 0 !important;
+      }
+      .fc-toolbar-chunk {
+        display: flex !important;
+        align-items: center !important;
+        gap: 5px !important;
+      }
+
+      .fc-event {
+        border: none !important;
+        border-radius: 4px !important;
+        margin: 2px 4px !important;
+      }
+      .fc-daygrid-event {
+        white-space: normal !important;
+        align-items: flex-start !important;
+        padding: 4px !important;
+      }
+      .fc-event-main {
+        white-space: normal !important;
+        word-wrap: break-word !important;
+        font-size: 11px !important;
+        line-height: 1.3 !important;
+        text-align: center !important;
+      }
+
+      .fc-event-approved {
+        background-color: #28a745 !important;
+        color: white !important;
+      }
+      .fc-event-pending {
+        background-color: #ffc107 !important;
+        color: black !important;
+        font-weight: bold !important;
+      }
+      .fc-event-rejected {
+        background-color: #dc3545 !important;
+        color: white !important;
+        text-decoration: line-through;
+      }
+    </style>
+  </head>
+  <body>
+    
+    <div class="dashboard-container">
+      <div class="header">
+        <h2 id="welcome-text">Welcome, Manager</h2>
+        <div>
+          <button
+            style="
+              background-color: #17a2b8;
+              width: auto;
+              padding: 10px 15px;
+              margin-right: 10px;
+            "
+            onclick="window.location.href = '/nexus-directory.html'"
+          >
+            View Company Directory
+          </button>
+          <button
+            class="btn-danger"
+            style="width: auto; padding: 10px 20px"
+            onclick="logout()"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Company Leave Calendar</h3>
+        <p style="font-size: 14px; color: #666; margin-bottom: 15px">
+          Visualize employee leave schedules and availability. Highlighted
+          colors:
+          <span style="color: #28a745">● Approved</span>,
+          <span style="color: #856404; background: #ffeeba">● Pending</span>.
+        </p>
+        <div id="calendar"></div>
+      </div>
+
+      <div class="card" style="margin-top: 20px">
+        <h3>Pending Leave Requests Action List</h3>
+        <table style="width: 100%">
+          <thead>
+            <tr>
+              <th>Employee Name</th>
+              <th>Leave Type</th>
+              <th>Start Date</th>
+              <th>End Date</th>
+              <th>Time</th>
+              <th>Reason</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="requests-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="/js/manager.js"></script>
+  </body>
+</html>

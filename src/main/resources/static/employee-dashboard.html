@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <div class="header">
+        <h2 id="welcome-text">Welcome, Employee</h2>
+        <button class="btn-danger" onclick="logout()">Logout</button>
+      </div>
+
+      <div class="balance-cards">
+        <div class="balance-card vacation">
+          <h4>Vacation Leave Balance</h4>
+          <h2 id="vacation-balance">-- Days</h2>
+        </div>
+        <div class="balance-card sick">
+          <h4>Sick Leave Balance</h4>
+          <h2 id="sick-balance">-- Days</h2>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Apply for Leave</h3>
+        <form id="leave-form" onsubmit="applyLeave(event)">
+          <div class="form-row">
+            <div class="input-group">
+              <label>Leave Type</label>
+              <select id="leaveType" required>
+                <option value="VACATION">Vacation</option>
+                <option value="SICK_LEAVE">Sick Leave</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label>Start Time (Optional for Full Day)</label>
+              <input type="time" id="startTime" />
+            </div>
+            <div class="input-group">
+              <label>End Time (Optional)</label>
+              <input type="time" id="endTime" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label>Start Date</label>
+              <input type="date" id="startDate" required />
+            </div>
+            <div class="input-group">
+              <label>End Date</label>
+              <input type="date" id="endDate" required />
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Reason</label>
+            <input
+              type="text"
+              id="reason"
+              placeholder="Brief reason for leave"
+              required
+            />
+          </div>
+          <button type="submit" style="width: auto; padding: 10px 20px">
+            Submit Request
+          </button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>My Leave History</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Start Date</th>
+              <th>End Date</th>
+              <th>Reason</th>
+              <th>Status</th>
+              <th>Manager Comment</th>
+            </tr>
+          </thead>
+          <tbody id="history-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="/js/employee.js"></script>
+  </body>
+</html>

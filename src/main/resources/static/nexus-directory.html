@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HyScaler</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <div class="header">
+        <div>
+          <h2 id="welcome-text" style="margin-bottom: 5px">
+            🏢 HyScaler
+          </h2>
+          <p style="margin: 0; font-size: 14px; color: #0b0900">
+            Official Employee & Manager Directory
+          </p>
+        </div>
+        <div>
+          <button
+            style="
+              background-color: #6c757d;
+              width: auto;
+              padding: 10px 15px;
+              margin-right: 10px;
+            "
+            onclick="window.location.href = '/manager-dashboard.html'"
+          >
+            Back to Dashboard
+          </button>
+          <button
+            class="btn-danger"
+            style="width: auto; padding: 10px 15px"
+            onclick="logout()"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 20px; border-top: 4px solid #17a2b8">
+        <h3 style="color: #17a2b8">👥 Registered Users</h3>
+        <table style="width: 100%">
+          <thead>
+            <tr>
+              <th>Emp ID</th>
+              <th>Full Name</th>
+              <th>Email Address</th>
+              <th>System Role</th>
+            </tr>
+          </thead>
+          <tbody id="users-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="/js/directory.js"></script>
+  </body>
+</html>
